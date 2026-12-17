@@ -51,13 +51,22 @@ L'ancien site PHP (2008-2014) n'est plus dans `main` : il est conservé sous le 
   et deux routes (`src/pages/<slug>.astro`, `src/pages/fr/<slug>.astro`).
 - Tout texte visible existe dans les deux langues : `astro check` refuse une clé absente de `fr`.
 
-### Anciennes URL à rediriger (avant le passage du domaine sur ce site)
+### Anciennes URL (site PHP)
 
-L'ancien site avait `/{page}` et `/{page}-{lang}` (`page` ∈ `home`, `articles`, `contact`, et `resume`, `projects`
-désactivées ; `lang` ∈ `en`, `fr`), ainsi que `/index.php` et `/?page=…&lang=…`. Elles doivent rediriger en 301 vers la
-page équivalente dans la bonne langue (`/home-fr` → `/fr/`, `/articles-en` → `/publications/`…) : `public/_redirects` pour
-les chemins ; les paramètres d'URL (`?page=`, `?lang=`) demandent une Pages Function limitée à `/` et `/index.php`, ou une
-règle de redirection Cloudflare.
+`public/_redirects` redirige en 301 les formes `/{page}` et `/{page}-{lang}` de l'ancien site (`/home-fr` → `/fr/`,
+`/articles-en` → `/publications/`, `/resume` → `/about/`…) et `/index.php` → `/`. Sans langue → version anglaise.
+Les paramètres `?page=…&lang=…` ne sont pas interprétés, faute de Function (l'ancien site ne produisait pas ces
+liens) : `/?page=…` affiche l'accueil. Garder ce fichier tant que des liens anciens peuvent circuler.
+
+## Référencement
+
+- `<head>` (`src/layouts/Base.astro`) : description, canonique, `hreflang`, Open Graph et carte `summary_large_image`.
+  Images de partage `public/og-en.png` et `public/og-fr.png` (1200 × 630, textes en tracés) : à régénérer si le nom ou
+  l'intitulé change.
+- Accueil : fiche JSON-LD `Person` (région seulement, décision 6).
+- `@astrojs/sitemap` (`sitemap-index.xml`, alternatives de langue, 404 exclue) et `public/robots.txt`.
+- Les URL absolues (canonique, `og:image`) visent `https://yann-disanto.com` : elles répondent 404 tant que le domaine
+  n'est pas rattaché à ce projet (attendu sur `pages.dev`).
 
 ## Déploiement
 

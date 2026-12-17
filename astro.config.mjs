@@ -1,8 +1,16 @@
 // @ts-check
+import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
   site: 'https://yann-disanto.com',
+  // sitemap-index.xml et sitemap-0.xml, avec les alternatives de langue (hreflang) de chaque page ; 404 exclue.
+  integrations: [
+    sitemap({
+      i18n: { defaultLocale: 'en', locales: { en: 'en', fr: 'fr' } },
+      filter: (page) => !page.includes('/404'),
+    }),
+  ],
   // Décision 3 (PLAN-MODERNISATION.md, §6) : anglais par défaut à la racine, français sous /fr/.
   i18n: {
     locales: ['en', 'fr'],

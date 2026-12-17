@@ -1,20 +1,34 @@
 ---
 // Accueil, dans la langue de l'URL : accroche, positionnement, liens de contact, résumé du parcours
 // et sélection de réalisations (renvoie vers Projets et Publications).
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import Base from '../layouts/Base.astro';
 import ProfileLinks from './ProfileLinks.astro';
 import ProjectCard from './ProjectCard.astro';
 import SectionHeading from './SectionHeading.astro';
-import { expertise, now, region, stack } from '../data/profile';
+import { expertise, links, now, region, stack } from '../data/profile';
 import { featured } from '../data/projects';
 import { toLocale, useTranslations } from '../i18n/ui';
 
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
+
+// Fiche schema.org de l'auteur (décision 6 : région seulement, pas de ville ni de coordonnées).
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: t('site.title'),
+  jobTitle: t('site.tagline'),
+  url: getAbsoluteLocaleUrl(locale, ''),
+  sameAs: [links.linkedin, links.github],
+  address: { '@type': 'PostalAddress', addressRegion: 'Occitanie', addressCountry: 'FR' },
+  worksFor: { '@type': 'Organization', name: 'Agicap' },
+  knowsLanguage: ['fr', 'en'],
+  knowsAbout: [...stack],
+};
 ---
 
-<Base slug="" description={t('meta.home')}>
+<Base slug="" description={t('meta.home')} structuredData={person}>
   <section class="hero container">
     <p class="eyebrow">{t('home.prompt')}</p>
     <h1>{t('site.title')}</h1>
