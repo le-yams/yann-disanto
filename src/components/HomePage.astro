@@ -1,11 +1,13 @@
 ---
-// Accueil, dans la langue de l'URL : accroche, positionnement, liens de contact et résumé du parcours.
-// Extraits des publications et des projets en session 4.
+// Accueil, dans la langue de l'URL : accroche, positionnement, liens de contact, résumé du parcours
+// et sélection de réalisations (renvoie vers Projets et Publications).
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import Base from '../layouts/Base.astro';
 import ProfileLinks from './ProfileLinks.astro';
+import ProjectCard from './ProjectCard.astro';
 import SectionHeading from './SectionHeading.astro';
 import { expertise, now, region, stack } from '../data/profile';
+import { featured } from '../data/projects';
 import { toLocale, useTranslations } from '../i18n/ui';
 
 const locale = toLocale(Astro.currentLocale);
@@ -30,6 +32,17 @@ const t = useTranslations(locale);
       {stack.map((item) => <li>{item}</li>)}
     </ul>
     <p class="mono"><a href={getRelativeLocaleUrl(locale, 'about')}>→ {t('home.toAbout')}</a></p>
+  </section>
+
+  <section class="selected container" aria-labelledby="selected">
+    <SectionHeading index={2} label={t('home.selected')} id="selected" />
+    <div class="grid">
+      {featured.map((project) => <ProjectCard project={project} variant="short" />)}
+    </div>
+    <p class="more mono">
+      <a href={getRelativeLocaleUrl(locale, 'projects')}>→ {t('home.toProjects')}</a>
+      <a href={getRelativeLocaleUrl(locale, 'publications')}>→ {t('home.toPublications')}</a>
+    </p>
   </section>
 </Base>
 
@@ -72,5 +85,24 @@ const t = useTranslations(locale);
 
   .now-text {
     max-width: 42.5rem;
+  }
+
+  .selected {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-top: var(--space-section);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
   }
 </style>

@@ -22,6 +22,9 @@ sans blog. Site statique Astro, bilingue, déployé sur Cloudflare Pages. Dépô
 | `src/styles/tokens.css` | Design tokens : couleurs (sombre par défaut, clair via `prefers-color-scheme`), typographie, espacements, formes |
 | `src/styles/global.css` | Styles de base et classes communes (`.container`, `.eyebrow`, `.mono`, `.button`, `.card`, `.panel-list`) |
 | `src/components/Monogram.astro` | Monogramme « yd » en tracés SVG, même dessin que `public/favicon.svg` |
+| `src/data/profile.ts` | Contenu du profil, deux langues côte à côte : liens, région, accroche, parcours, compétences, formation |
+| `src/data/publications.ts` | Articles (titre d'origine, URL HTTPS, année) et archive du blog |
+| `src/data/projects.ts` | Contributions open source, bibliothèques, projets, archive ; `featured` = sélection de l'accueil |
 | `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Icônes du site (ambre `#F2A93B`, glyphes `#0F1115`) |
 | `public/_headers` | En-têtes Cloudflare Pages : `X-Robots-Tag: noindex` sur les adresses `*.pages.dev` |
 | `legacy-static/` | Copie statique **figée** de l'ancien site PHP, qui sert encore `yann-disanto.com` depuis un autre projet Pages. Ne pas la modifier ; elle disparaîtra quand la refonte la remplacera |
@@ -76,3 +79,7 @@ règle de redirection Cloudflare.
 - Fins de ligne LF (`.gitattributes`).
 - Pas d'adresse e-mail affichée sur le site (le domaine n'en reçoit pas) : contact par LinkedIn et GitHub.
 - Données personnelles affichées : liens LinkedIn et GitHub, région (pas de ville) ; ni photo, ni CV PDF.
+- Contenu : jamais de fait inventé (dates, chiffres, rôles) ; ce qui n'a pas de source se fait valider par Yann.
+  Ajouter une publication ou un projet : une entrée dans `src/data/publications.ts` ou `src/data/projects.ts`,
+  avec ses deux langues. Le plugin OpenFGA pour JetBrains n'est plus maintenu par Yann : en parler au passé.
+  `lotw` (privé) n'apparaît pas sur le site.
