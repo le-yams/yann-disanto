@@ -1,7 +1,9 @@
 ---
-// Layout commun : <head> (canonique, hreflang), en-tête avec navigation et choix de la langue, pied de page.
-// Style volontairement minimal : l'identité visuelle arrive en session 2.
+// Layout commun : <head> (canonique, hreflang, polices, icônes), en-tête avec navigation et choix de la langue,
+// pied de page. Identité « Atelier technique » (session 2).
+import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import Monogram from '../components/Monogram.astro';
 import { languages, pages, toLocale, useTranslations, type Locale, type PageSlug } from '../i18n/ui';
 import '../styles/global.css';
 
@@ -19,7 +21,8 @@ const t = useTranslations(locale);
 const siteTitle = t('site.title');
 const pageTitle = title ? `${title} · ${siteTitle}` : `${siteTitle} · ${t('site.tagline')}`;
 const canonical = getAbsoluteLocaleUrl(locale, slug);
-const otherLocales = (Object.keys(languages) as Locale[]).filter((l) => l !== locale);
+const allLocales = Object.keys(languages) as Locale[];
+const otherLocales = allLocales.filter((l) => l !== locale);
 ---
 
 <!doctype html>
@@ -33,7 +36,7 @@ const otherLocales = (Object.keys(languages) as Locale[]).filter((l) => l !== lo
       indexable ? (
         <>
           <link rel="canonical" href={canonical} />
-          {(Object.keys(languages) as Locale[]).map((l) => (
+          {allLocales.map((l) => (
             <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, slug)} />
           ))}
           <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('en', slug)} />
@@ -42,20 +45,36 @@ const otherLocales = (Object.keys(languages) as Locale[]).filter((l) => l !== lo
         <meta name="robots" content="noindex" />
       )
     }
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {/* Préchargement limité à ce qui s'affiche dès l'arrivée (texte, titres, en-tête) ; le reste se charge à la demande. */}
+    <Font
+      cssVariable="--font-sans"
+      preload={[
+        { weight: '400', style: 'normal', subset: 'latin' },
+        { weight: '600', style: 'normal', subset: 'latin' },
+      ]}
+    />
+    <Font cssVariable="--font-mono" preload={[{ weight: '400', style: 'normal', subset: 'latin' }]} />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body>
-    <header class="site-header">
-      <a class="site-name" href={getRelativeLocaleUrl(locale, '')}>{siteTitle}</a>
-      <nav aria-label={t('nav.label')}>
+    <a class="skip-link" href="#content">{t('skip')}</a>
+    <header class="site-header container">
+      <a class="brand" href={getRelativeLocaleUrl(locale, '')}>
+        <Monogram />
+        <span class="brand-name">yann-disanto</span>
+      </a>
+      <nav class="site-nav" aria-label={t('nav.label')}>
         <ul>
           {
             pages.map((page) => (
               <li>
-                <a
-                  href={getRelativeLocaleUrl(locale, page)}
-                  aria-current={page === slug ? 'page' : undefined}
-                >
+                <a href={getRelativeLocaleUrl(locale, page)} aria-current={page === slug ? 'page' : undefined}>
                   {t(`nav.${page}`)}
                 </a>
               </li>
@@ -67,19 +86,134 @@ const otherLocales = (Object.keys(languages) as Locale[]).filter((l) => l !== lo
         {
           otherLocales.map((l) => (
             <li>
-              <a href={getRelativeLocaleUrl(l, slug)} hreflang={l} lang={l}>
-                {languages[l]}
+              <a href={getRelativeLocaleUrl(l, slug)} hreflang={l} lang={l} aria-label={languages[l]}>
+                {l}
               </a>
             </li>
           ))
         }
       </ul>
     </header>
-    <main>
+    <main id="content" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
+    <footer class="site-footer container">
       <p>© {new Date().getFullYear()} {siteTitle}</p>
     </footer>
   </body>
 </html>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-6);
+    row-gap: var(--space-3);
+    padding-block: var(--space-6);
+    font-family: var(--font-code);
+    font-size: var(--text-sm);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .brand:hover {
+    color: var(--color-text);
+  }
+
+  .site-nav {
+    margin-inline-start: auto;
+  }
+
+  .site-nav ul,
+  .lang-switch {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav ul {
+    column-gap: var(--space-6);
+  }
+
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+    color: var(--color-muted);
+    text-decoration: none;
+    text-transform: lowercase;
+  }
+
+  .site-nav a:hover {
+    color: var(--color-text);
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--color-accent);
+  }
+
+  /* « ~/ » devant la page courante : décoratif, texte de remplacement vide pour les lecteurs d'écran. */
+  .site-nav a[aria-current='page']::before {
+    content: '~/';
+    content: '~/' / '';
+  }
+
+  .lang-switch a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--target-min);
+    min-height: var(--target-min);
+    padding-inline: var(--space-3);
+    border: var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  .lang-switch a:hover {
+    color: var(--color-text);
+    border-color: var(--color-muted);
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .site-footer {
+    margin-top: var(--space-section);
+    padding-block: var(--space-10);
+    border-top: var(--border);
+    color: var(--color-muted);
+    font-family: var(--font-code);
+    font-size: var(--text-xs);
+  }
+
+  /* Petits écrans et tablettes : marque et langue sur la première ligne, navigation pleine largeur en dessous.
+     Seuil à 60rem : l'en-tête complet demande ≈ 820 px avec les libellés français. */
+  @media (max-width: 59.99rem) {
+    .brand {
+      margin-inline-end: auto;
+    }
+
+    .site-nav {
+      order: 3;
+      flex-basis: 100%;
+      margin-inline-start: 0;
+    }
+
+    .site-nav ul {
+      column-gap: var(--space-5);
+    }
+  }
+</style>

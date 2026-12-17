@@ -1,0 +1,81 @@
+/*
+ * Design tokens — identité « Atelier technique » (session 2).
+ * Sombre par défaut, clair quand le système le demande (prefers-color-scheme), sans bouton ni JavaScript.
+ * Contrastes vérifiés (WCAG AA, texte normal ≥ 4.5:1) pour chaque couple texte / fond indiqué en commentaire.
+ */
+:root {
+  color-scheme: dark light;
+
+  /* Couleurs — thème sombre */
+  --color-ground: #0f1115;
+  --color-surface: #171a21;
+  --color-border: #2a2f3a;
+  --color-text: #e6e8eb; /* 15.4:1 sur ground */
+  --color-text-soft: #c9ced6; /* 12.0:1 sur ground */
+  --color-muted: #9aa1ac; /* 7.3:1 sur ground, 6.7:1 sur surface */
+  --color-separator: #4b5261; /* décoratif uniquement */
+  --color-accent: #f2a93b; /* texte accentué et liens : 9.5:1 sur ground */
+  --color-accent-hover: #f7c46f;
+  --color-accent-fill: #f2a93b; /* fond des boutons principaux */
+  --color-accent-fill-hover: #f7c46f;
+  --color-on-accent: #0f1115; /* texte sur accent-fill : 9.5:1 ; sur accent-fill-hover : 11.8:1 */
+  --color-focus: #f2a93b;
+
+  /* Typographie — familles et polices de repli fournies par l'API de polices d'Astro (astro.config.mjs) */
+  --font-body: var(--font-sans);
+  --font-code: var(--font-mono);
+
+  --text-xs: 0.8125rem; /* 13 px */
+  --text-sm: 0.9375rem; /* 15 px */
+  --text-base: 1.0625rem; /* 17 px */
+  --text-lg: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); /* 18 → 22 px */
+  --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.6vw, 3rem);
+  --text-hero: clamp(2.75rem, 1.6rem + 5.2vw, 5rem); /* 44 → 80 px */
+
+  --leading-tight: 1.05;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.03em;
+
+  /* Espacements (échelle de 4 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-section: clamp(3rem, 2rem + 4vw, 6rem);
+  --space-hero: clamp(4rem, 2.5rem + 6vw, 7rem);
+
+  /* Mise en page */
+  --content-max: 67.5rem; /* 1080 px */
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+
+  /* Formes */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --border: 1px solid var(--color-border);
+  --target-min: 44px; /* cible tactile minimale */
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-ground: #f7f7f5;
+    --color-surface: #ffffff;
+    --color-border: #e2e4e8;
+    --color-text: #16181d; /* 16.6:1 sur ground */
+    --color-text-soft: #3a3f4a; /* 9.8:1 sur ground */
+    --color-muted: #5b6270; /* 5.7:1 sur ground, 6.1:1 sur surface */
+    --color-separator: #a0a6b1;
+    --color-accent: #9a5b00; /* l'ambre clair ne passe pas sur fond clair : 5.1:1 sur ground */
+    --color-accent-hover: #7a4800;
+    --color-accent-fill: #f2a93b;
+    --color-accent-fill-hover: #e0921f; /* texte on-accent : 7.5:1 */
+    --color-on-accent: #0f1115;
+    --color-focus: #9a5b00;
+  }
+}
