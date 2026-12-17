@@ -1,17 +1,35 @@
 ---
-// Accueil, dans la langue de l'URL. Ligne d'expertise, liens de contact et extraits en session 3.
+// Accueil, dans la langue de l'URL : accroche, positionnement, liens de contact et résumé du parcours.
+// Extraits des publications et des projets en session 4.
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import Base from '../layouts/Base.astro';
+import ProfileLinks from './ProfileLinks.astro';
+import SectionHeading from './SectionHeading.astro';
+import { expertise, now, region, stack } from '../data/profile';
 import { toLocale, useTranslations } from '../i18n/ui';
 
-const t = useTranslations(toLocale(Astro.currentLocale));
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
 ---
 
-<Base slug="">
+<Base slug="" description={t('meta.home')}>
   <section class="hero container">
     <p class="eyebrow">{t('home.prompt')}</p>
     <h1>{t('site.title')}</h1>
-    <p class="tagline mono">{t('site.tagline')}</p>
-    <p class="lead">{t('placeholder')}</p>
+    <p class="tagline mono">
+      {t('site.tagline')} <span class="separator" aria-hidden="true">//</span>{' '}{region[locale]}
+    </p>
+    <p class="lead">{expertise[locale]}</p>
+    <ProfileLinks />
+  </section>
+
+  <section class="now container" aria-labelledby="now">
+    <SectionHeading index={1} label={t('home.now')} id="now" />
+    <p class="now-text">{now[locale]}</p>
+    <ul class="tags" aria-label={t('about.skills')}>
+      {stack.map((item) => <li>{item}</li>)}
+    </ul>
+    <p class="mono"><a href={getRelativeLocaleUrl(locale, 'about')}>→ {t('home.toAbout')}</a></p>
   </section>
 </Base>
 
@@ -35,10 +53,24 @@ const t = useTranslations(toLocale(Astro.currentLocale));
     color: var(--color-muted);
   }
 
+  .separator {
+    color: var(--color-separator);
+  }
+
   .lead {
     max-width: 42.5rem;
     font-size: var(--text-xl);
     line-height: 1.5;
     color: var(--color-text-soft);
+  }
+
+  .now {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .now-text {
+    max-width: 42.5rem;
   }
 </style>

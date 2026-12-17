@@ -1,0 +1,28 @@
+---
+// Intertitre de section en chasse fixe : « 01 / experience ». Le numéro est décoratif.
+interface Props {
+  index: number;
+  label: string;
+  id?: string;
+}
+
+const { index, label, id } = Astro.props;
+const number = String(index).padStart(2, '0');
+---
+
+<h2 class="section-heading" id={id}>
+  <span class="section-index" aria-hidden="true">{number}</span><span aria-hidden="true"> / </span>{label}
+</h2>
+
+<style>
+  .section-heading {
+    font-family: var(--font-code);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .section-index {
+    color: var(--color-accent);
+  }
+</style>

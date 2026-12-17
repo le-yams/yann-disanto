@@ -1,0 +1,148 @@
+---
+// Parcours, dans la langue de l'URL : postes récents détaillés, débuts résumés, compétences, formation, langues.
+import Base from '../layouts/Base.astro';
+import SectionHeading from './SectionHeading.astro';
+import { community, earlier, education, experiences, spokenLanguages, stack } from '../data/profile';
+import { toLocale, useTranslations } from '../i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const heading = t('nav.about');
+
+const monthFormat = new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const formatMonth = (yearMonth: string) => monthFormat.format(new Date(`${yearMonth}-01T00:00:00Z`));
+---
+
+<Base slug="about" title={heading} description={t('meta.about')}>
+  <section class="page-header container">
+    <p class="eyebrow" aria-hidden="true">~/{heading.toLowerCase()}</p>
+    <h1>{heading}</h1>
+    <p class="lead">{t('about.intro')}</p>
+  </section>
+
+  <section class="block container" aria-labelledby="experience">
+    <SectionHeading index={1} label={t('about.experience')} id="experience" />
+    <ol class="panel-list experience">
+      {
+        experiences.map((experience) => (
+          <li>
+            <div class="experience-head">
+              <h3>
+                {experience.role[locale]} <span class="muted">·</span> {experience.company}
+              </h3>
+              <p class="mono muted dates">
+                <time datetime={experience.start}>{formatMonth(experience.start)}</time> –{' '}
+                {experience.end ? (
+                  <time datetime={experience.end}>{formatMonth(experience.end)}</time>
+                ) : (
+                  t('about.present')
+                )}
+              </p>
+            </div>
+            {experience.location && <p class="mono muted location">{experience.location[locale]}</p>}
+            <p>{experience.summary[locale]}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <dl class="facts">
+      <div>
+        <dt>{t('about.earlier')}</dt>
+        <dd>{earlier[locale]}</dd>
+      </div>
+      <div>
+        <dt>{t('about.community')}</dt>
+        <dd>{community[locale]}</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="block container" aria-labelledby="skills">
+    <SectionHeading index={2} label={t('about.skills')} id="skills" />
+    <ul class="tags">
+      {stack.map((item) => <li>{item}</li>)}
+    </ul>
+    <dl class="facts">
+      <div>
+        <dt>{t('about.education')}</dt>
+        <dd>{education[locale]}</dd>
+      </div>
+      <div>
+        <dt>{t('about.languages')}</dt>
+        <dd>{spokenLanguages[locale]}</dd>
+      </div>
+    </dl>
+  </section>
+</Base>
+
+<style>
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block: var(--space-section) var(--space-12);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 42.5rem;
+    font-size: var(--text-lg);
+    color: var(--color-text-soft);
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-8);
+  }
+
+  .experience > li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .experience-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: var(--space-6);
+    row-gap: var(--space-1);
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .dates,
+  .location {
+    font-size: var(--text-xs);
+  }
+
+  .facts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .facts dt {
+    font-family: var(--font-code);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .facts dd {
+    margin: 0;
+    max-width: 42.5rem;
+  }
+</style>

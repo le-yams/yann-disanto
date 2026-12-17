@@ -1,0 +1,23 @@
+---
+// Liens vers les profils (LinkedIn en action principale, GitHub). rel="me" : ces profils sont ceux de l'auteur du site.
+import { links } from '../data/profile';
+import { toLocale, useTranslations } from '../i18n/ui';
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<ul class="profile-links" aria-label={t('links.label')}>
+  <li><a class="button button--primary" href={links.linkedin} rel="me">LinkedIn <span aria-hidden="true">↗</span></a></li>
+  <li><a class="button" href={links.github} rel="me">GitHub <span aria-hidden="true">↗</span></a></li>
+</ul>
+
+<style>
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>
