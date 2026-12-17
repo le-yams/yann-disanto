@@ -13,6 +13,24 @@ const heading = t(`nav.${slug}`);
 ---
 
 <Base slug={slug} title={heading}>
-  <h1>{heading}</h1>
-  <p>{t('placeholder')}</p>
+  <section class="page-header container">
+    <p class="eyebrow" aria-hidden="true">~/{heading.toLowerCase()}</p>
+    <h1>{heading}</h1>
+    <p class="muted">{t('placeholder')}</p>
+  </section>
 </Base>
+
+<style>
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block: var(--space-section);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+</style>

@@ -19,11 +19,25 @@ sans blog. Site statique Astro, bilingue, déployé sur Cloudflare Pages. Dépô
 | `src/layouts/Base.astro` | `<head>` (canonique, `hreflang`), en-tête, navigation, choix de la langue, pied de page |
 | `src/components/` | Contenu des pages, partagé entre les deux langues (la langue vient de `Astro.currentLocale`) |
 | `src/pages/` et `src/pages/fr/` | Routes minces : une ligne qui appelle le composant de la page |
-| `src/styles/global.css` | Styles globaux |
+| `src/styles/tokens.css` | Design tokens : couleurs (sombre par défaut, clair via `prefers-color-scheme`), typographie, espacements, formes |
+| `src/styles/global.css` | Styles de base et classes communes (`.container`, `.eyebrow`, `.mono`, `.button`, `.card`, `.panel-list`) |
+| `src/components/Monogram.astro` | Monogramme « yd » en tracés SVG, même dessin que `public/favicon.svg` |
+| `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Icônes du site (ambre `#F2A93B`, glyphes `#0F1115`) |
 | `public/_headers` | En-têtes Cloudflare Pages : `X-Robots-Tag: noindex` sur les adresses `*.pages.dev` |
 | `legacy-static/` | Copie statique **figée** de l'ancien site PHP, qui sert encore `yann-disanto.com` depuis un autre projet Pages. Ne pas la modifier ; elle disparaîtra quand la refonte la remplacera |
 
 L'ancien site PHP (2008-2014) n'est plus dans `main` : il est conservé sous le tag `legacy-php`.
+
+## Identité visuelle (« Atelier technique »)
+
+- Sombre par défaut, clair quand le système le demande ; pas de bouton de thème, pas de JavaScript.
+- Inter pour la lecture, JetBrains Mono pour la structure (en-tête, navigation, intertitres « 01 / publications »,
+  méta-données). Polices servies par le site via l'API de polices d'Astro (`astro.config.mjs`, fournisseur
+  Fontsource), jamais depuis Google Fonts. Préchargement limité à Inter 400/600 et Mono 400 (sous-ensemble latin).
+- Toujours passer par les tokens (`var(--color-…)`, `var(--space-…)`), jamais de couleur en dur dans un composant.
+- Accessibilité : contrastes AA vérifiés pour chaque couple texte / fond (ratios en commentaire dans `tokens.css`,
+  à recalculer si une couleur change) ; cibles tactiles ≥ 44 px ; focus visible (`:focus-visible`) ; lien d'évitement.
+- En-tête : une ligne à partir de 60rem, sinon marque et langue en haut et navigation en dessous.
 
 ## Langues (i18n)
 
