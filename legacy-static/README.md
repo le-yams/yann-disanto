@@ -54,8 +54,9 @@ Lancer la commande depuis `legacy-static/` : wrangler y cherche le dossier `func
 L'hébergement IONOS continue de servir le PHP sans changement (c'est le « Y » de ce site), tant que le pack n'est pas
 résilié et que son certificat est valide (2027-03-20).
 
-1. Cloudflare › `yann-disanto.com` › DNS : supprimer les deux CNAME créés par Pages (`yann-disanto.com` et `www`, vers `yann-disanto.pages.dev`).
+1. Cloudflare › `yann-disanto.com` › DNS : supprimer le CNAME `yann-disanto.com` créé par Pages (vers
+   `yann-disanto.pages.dev`) et l'AAAA `www` `100::` (« Proxied », qui ne portait que la redirection vers l'apex).
 2. Recréer A `@` `217.160.0.196` et A `www` `217.160.0.196`, en **« DNS only »**, TTL 5 min (pas d'AAAA, comme avant).
 3. Rules › Redirect Rules › désactiver « www vers apex » (elle ne s'applique de toute façon plus aux noms « DNS only »).
-4. Facultatif : Pages › `yann-disanto` › Custom domains : retirer les deux domaines.
+4. Facultatif : Pages › `yann-disanto` › Custom domains : retirer `yann-disanto.com` (seul domaine rattaché).
 5. Vérifier : `nslookup yann-disanto.com braelyn.ns.cloudflare.com` donne `217.160.0.196`, et `curl -I https://yann-disanto.com/` répond `Server: Apache`.
