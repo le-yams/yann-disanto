@@ -1,0 +1,42 @@
+---
+// Contact, dans la langue de l'URL : aucune adresse e-mail (le domaine n'en reçoit pas), LinkedIn et GitHub.
+import Base from '../layouts/Base.astro';
+import ProfileLinks from './ProfileLinks.astro';
+import { contactIntro, region } from '../data/profile';
+import { toLocale, useTranslations } from '../i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const heading = t('nav.contact');
+---
+
+<Base slug="contact" title={heading} description={t('meta.contact')}>
+  <section class="page-header container">
+    <p class="eyebrow" aria-hidden="true">~/{heading.toLowerCase()}</p>
+    <h1>{heading}</h1>
+    <p class="lead">{contactIntro[locale]}</p>
+    <ProfileLinks />
+    <p class="mono muted">{region[locale]}</p>
+  </section>
+</Base>
+
+<style>
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-section);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 42.5rem;
+    font-size: var(--text-lg);
+    color: var(--color-text-soft);
+  }
+</style>

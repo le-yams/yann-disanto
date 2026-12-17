@@ -4,6 +4,7 @@
 import { Font } from 'astro:assets';
 import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
 import Monogram from '../components/Monogram.astro';
+import { links } from '../data/profile';
 import { languages, pages, toLocale, useTranslations, type Locale, type PageSlug } from '../i18n/ui';
 import '../styles/global.css';
 
@@ -99,6 +100,7 @@ const otherLocales = allLocales.filter((l) => l !== locale);
     </main>
     <footer class="site-footer container">
       <p>© {new Date().getFullYear()} {siteTitle}</p>
+      <p><a href={links.linkedin} rel="me">linkedin</a> · <a href={links.github} rel="me">github</a></p>
     </footer>
   </body>
 </html>
@@ -191,12 +193,24 @@ const otherLocales = allLocales.filter((l) => l !== locale);
   }
 
   .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
     margin-top: var(--space-section);
     padding-block: var(--space-10);
     border-top: var(--border);
     color: var(--color-muted);
     font-family: var(--font-code);
     font-size: var(--text-xs);
+  }
+
+  /* Cible d'au moins 24 px (WCAG 2.2, critère 2.5.8) pour ces petits liens isolés. */
+  .site-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
   }
 
   /* Petits écrans et tablettes : marque et langue sur la première ligne, navigation pleine largeur en dessous.
