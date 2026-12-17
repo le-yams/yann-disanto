@@ -71,15 +71,17 @@ liens) : `/?page=…` affiche l'accueil. Garder ce fichier tant que des liens an
 ## Déploiement
 
 - GitHub Actions (`.github/workflows/deploy.yml`) : build, puis `wrangler pages deploy` du seul dossier `dist/`.
-  - push sur `main` → production du projet Pages **`yann-disanto`**, qui sert **`yann-disanto.com`** et `www` :
+  - push sur `main` → production du projet Pages **`yann-disanto`**, qui sert **`yann-disanto.com`** :
     chaque merge part en ligne ; la prévisualisation de la PR est le seul filet avant la production ;
   - pull request → prévisualisation `pr-<numéro>.yann-disanto.pages.dev`.
 - Jeton Cloudflare (`CLOUDFLARE_API_TOKEN`) et `CLOUDFLARE_ACCOUNT_ID` : **uniquement en secrets des environnements
   GitHub** `production` et `preview`, jamais en secrets de dépôt ; `PAGES_URL` en variable de l'environnement `production`.
   Ne jamais demander, afficher ni copier un jeton.
 - Compte Cloudflare **personnel** uniquement.
-- Domaines : `yann-disanto.com` et `www` sont rattachés au projet `yann-disanto` (Custom domains) ; `www` redirige en
-  301 vers l'apex (Redirect Rule de la zone) et `yann-disanto.fr` vers `.com`. Ne pas toucher au DNS.
+- Domaines : seul l'apex `yann-disanto.com` est rattaché au projet `yann-disanto` (Custom domains) ; `www` n'y est
+  plus rattaché depuis le 2026-12-17 : c'est un AAAA `www` `100::` en « Proxied », qui ne sert qu'à porter la Redirect
+  Rule « www vers apex » de la zone (301, chemin et paramètres conservés). `yann-disanto.fr` redirige vers `.com`. Ne
+  pas toucher au DNS.
 - **Retour arrière** : Cloudflare › Pages › `yann-disanto` › Deployments › un déploiement précédent › « Rollback to
   this deployment ». L'historique contient aussi la copie figée de l'ancien site (`legacy-static/`, déployée le
   2026-12-17), redéployable avec la commande de `legacy-static/README.md`.
