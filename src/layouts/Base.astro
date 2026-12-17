@@ -12,7 +12,7 @@ interface Props {
   slug: PageSlug;
   title?: string;
   description?: string;
-  // false pour la page 404 : ni canonique ni hreflang, et noindex.
+  // false pour la page 404 : ni canonique ni hreflang, noindex, et aucune page marquée comme courante dans le menu.
   indexable?: boolean;
   // Données structurées JSON-LD (schema.org), par exemple la fiche Person de l'accueil.
   structuredData?: Record<string, unknown>;
@@ -101,7 +101,10 @@ const jsonLd = structuredData ? JSON.stringify(structuredData).replaceAll('<', '
           {
             pages.map((page) => (
               <li>
-                <a href={getRelativeLocaleUrl(locale, page)} aria-current={page === slug ? 'page' : undefined}>
+                <a
+                  href={getRelativeLocaleUrl(locale, page)}
+                  aria-current={indexable && page === slug ? 'page' : undefined}
+                >
                   {t(`nav.${page}`)}
                 </a>
               </li>
