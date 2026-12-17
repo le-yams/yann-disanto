@@ -1,7 +1,7 @@
 name: Build and deploy to Cloudflare Pages
 
-# main → production du projet Pages yann-disanto-site (adresse *.pages.dev, pas le domaine : voir CLAUDE.md).
-# Pull request → prévisualisation pr-<numéro>.<projet>.pages.dev.
+# main → production du projet Pages yann-disanto, qui sert yann-disanto.com et www : chaque merge part en ligne.
+# Pull request → prévisualisation pr-<numéro>.yann-disanto.pages.dev (jamais le domaine).
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ concurrency:
 
 env:
   ASTRO_TELEMETRY_DISABLED: '1'
-  PAGES_PROJECT: yann-disanto-site
+  PAGES_PROJECT: yann-disanto
   WRANGLER_VERSION: 4.175.0
 
 jobs:
