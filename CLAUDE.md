@@ -27,7 +27,7 @@ sans blog. Site statique Astro, bilingue, déployé sur Cloudflare Pages. Dépô
 | `src/data/projects.ts` | Contributions open source, bibliothèques, projets, archive ; `featured` = sélection de l'accueil |
 | `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Icônes du site (ambre `#F2A93B`, glyphes `#0F1115`) |
 | `public/_headers` | En-têtes Cloudflare Pages : `X-Robots-Tag: noindex` sur les adresses `*.pages.dev` |
-| `legacy-static/` | Copie statique **figée** de l'ancien site PHP, qui sert encore `yann-disanto.com` depuis un autre projet Pages. Ne pas la modifier ; elle disparaîtra quand la refonte la remplacera |
+| `legacy-static/` | Copie statique **figée** de l'ancien site PHP, qui a servi `yann-disanto.com` jusqu'à la mise en ligne de la refonte dans le même projet Pages. Ne pas la modifier : gardée comme retour arrière d'urgence (voir Déploiement) |
 
 L'ancien site PHP (2008-2014) n'est plus dans `main` : il est conservé sous le tag `legacy-php`.
 
@@ -71,14 +71,18 @@ liens) : `/?page=…` affiche l'accueil. Garder ce fichier tant que des liens an
 ## Déploiement
 
 - GitHub Actions (`.github/workflows/deploy.yml`) : build, puis `wrangler pages deploy` du seul dossier `dist/`.
-  - push sur `main` → production du projet Pages **`yann-disanto-site`** (adresse `*.pages.dev`) ;
-  - pull request → prévisualisation `pr-<numéro>.<projet>.pages.dev`.
+  - push sur `main` → production du projet Pages **`yann-disanto`**, qui sert **`yann-disanto.com`** et `www` :
+    chaque merge part en ligne ; la prévisualisation de la PR est le seul filet avant la production ;
+  - pull request → prévisualisation `pr-<numéro>.yann-disanto.pages.dev`.
 - Jeton Cloudflare (`CLOUDFLARE_API_TOKEN`) et `CLOUDFLARE_ACCOUNT_ID` : **uniquement en secrets des environnements
   GitHub** `production` et `preview`, jamais en secrets de dépôt ; `PAGES_URL` en variable de l'environnement `production`.
   Ne jamais demander, afficher ni copier un jeton.
 - Compte Cloudflare **personnel** uniquement.
-- **Ne jamais déployer dans le projet Pages `yann-disanto`** : il sert le domaine en production (copie figée). Le
-  rattachement de `yann-disanto.com` à ce site est une étape à part, décidée par Yann ; ne pas toucher au DNS.
+- Domaines : `yann-disanto.com` et `www` sont rattachés au projet `yann-disanto` (Custom domains) ; `www` redirige en
+  301 vers l'apex (Redirect Rule de la zone) et `yann-disanto.fr` vers `.com`. Ne pas toucher au DNS.
+- **Retour arrière** : Cloudflare › Pages › `yann-disanto` › Deployments › un déploiement précédent › « Rollback to
+  this deployment ». L'historique contient aussi la copie figée de l'ancien site (`legacy-static/`, déployée le
+  2026-12-17), redéployable avec la commande de `legacy-static/README.md`.
 - Créer un projet Pages en ligne de commande depuis un terminal d'agent IA fait basculer wrangler vers Workers :
   la commande `pages project create … --force` est à lancer par Yann dans une fenêtre PowerShell ordinaire.
 
