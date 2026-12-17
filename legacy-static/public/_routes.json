@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/", "/index.php", "/home", "/articles", "/contact"],
+  "exclude": []
+}

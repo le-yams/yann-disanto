@@ -1,0 +1,19 @@
+
+# Use php5
+AddType x-mapp-php5 .php
+
+# Le serveur doit suivre les liens symboliques :
+Options +FollowSymlinks
+
+# Activation du module de réécriture d'URL :
+RewriteEngine on
+RewriteBase /
+
+#--------------------------------------------------
+# Règles de réécriture d'URL :
+#--------------------------------------------------
+
+RewriteRule ^([a-z]+)$   ?page=$1 [L]
+
+RewriteRule ^([a-z]+)-([a-z]+)$   ?page=$1&lang=$2 [L]
+

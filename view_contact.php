@@ -1,0 +1,1 @@
+<p><?php print $D_CONTACT_P1[$lang] ?></p>

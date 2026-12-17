@@ -1,0 +1,6 @@
+# Pas d'indexation des adresses pages.dev (production et déploiements), seulement du domaine.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

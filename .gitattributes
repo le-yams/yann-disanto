@@ -1,0 +1,13 @@
+# Fins de ligne LF partout, quel que soit core.autocrlf du poste : legacy-static/ est vérifié octet pour octet
+# et les scripts .sh doivent rester exécutables par bash.
+* text=auto eol=lf
+
+# Ancien site PHP (archive, ISO-8859-1, fins de ligne mélangées) : conservé octet pour octet.
+*.php -text
+/.htaccess -text
+
+*.png binary
+*.gif binary
+*.jpg binary
+*.ico binary
+*.woff2 binary
