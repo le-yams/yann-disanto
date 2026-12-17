@@ -47,8 +47,8 @@ règle de redirection Cloudflare.
 - GitHub Actions (`.github/workflows/deploy.yml`) : build, puis `wrangler pages deploy` du seul dossier `dist/`.
   - push sur `main` → production du projet Pages **`yann-disanto-site`** (adresse `*.pages.dev`) ;
   - pull request → prévisualisation `pr-<numéro>.<projet>.pages.dev`.
-- Jeton Cloudflare (`CLOUDFLARE_API_TOKEN`) : **uniquement en secret des environnements GitHub** `production` et
-  `preview`, jamais en secret de dépôt ; `CLOUDFLARE_ACCOUNT_ID` et `PAGES_URL` en variables d'environnement.
+- Jeton Cloudflare (`CLOUDFLARE_API_TOKEN`) et `CLOUDFLARE_ACCOUNT_ID` : **uniquement en secrets des environnements
+  GitHub** `production` et `preview`, jamais en secrets de dépôt ; `PAGES_URL` en variable de l'environnement `production`.
   Ne jamais demander, afficher ni copier un jeton.
 - Compte Cloudflare **personnel** uniquement.
 - **Ne jamais déployer dans le projet Pages `yann-disanto`** : il sert le domaine en production (copie figée). Le
