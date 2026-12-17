@@ -1,0 +1,102 @@
+---
+// Projets, dans la langue de l'URL : open source (OpenFGA, bibliothèques), projets personnels, archive en une ligne.
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import SectionHeading from './SectionHeading.astro';
+import { links } from '../data/profile';
+import { applications, archive, libraries, openSource } from '../data/projects';
+import { toLocale, useTranslations } from '../i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const heading = t('nav.projects');
+---
+
+<Base slug="projects" title={heading} description={t('meta.projects')}>
+  <section class="page-header container">
+    <p class="eyebrow" aria-hidden="true">~/{heading.toLowerCase()}</p>
+    <h1>{heading}</h1>
+    <p class="lead">{t('projects.intro')}</p>
+  </section>
+
+  <section class="block container" aria-labelledby="open-source">
+    <SectionHeading index={1} label={t('projects.openSource')} id="open-source" />
+    <div class="grid">
+      {openSource.map((project) => <ProjectCard project={project} />)}
+    </div>
+    <h3 class="subheading">{t('projects.libraries')}</h3>
+    <ul class="panel-list library-list">
+      {
+        libraries.map((library) => (
+          <li>
+            <a class="mono" href={library.links[0]!.url}>{library.name}</a>
+            <span class="muted">{library.summary[locale]}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block container" aria-labelledby="applications">
+    <SectionHeading index={2} label={t('projects.applications')} id="applications" />
+    <div class="grid">
+      {applications.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="block container" aria-labelledby="archive">
+    <SectionHeading index={3} label={t('projects.archive')} id="archive" />
+    <p>{archive[locale]}</p>
+    <p class="mono"><a href={links.github} rel="me">→ {t('projects.github')}</a></p>
+  </section>
+</Base>
+
+<style>
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block: var(--space-section) var(--space-12);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 42.5rem;
+    font-size: var(--text-lg);
+    color: var(--color-text-soft);
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-8);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: var(--space-5);
+  }
+
+  .subheading {
+    font-family: var(--font-code);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
+
+  .library-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-4);
+    row-gap: var(--space-1);
+    padding: var(--space-4) var(--space-6);
+  }
+</style>

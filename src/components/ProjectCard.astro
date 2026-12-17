@@ -1,0 +1,59 @@
+---
+// Carte d'un projet : nom, description (complète ou courte), étiquettes et liens.
+import type { Project } from '../data/projects';
+import { toLocale } from '../i18n/ui';
+
+interface Props {
+  project: Project;
+  // 'short' pour la sélection de l'accueil.
+  variant?: 'full' | 'short';
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { project, variant = 'full', headingLevel = 'h3' } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const Heading = headingLevel;
+const summary = variant === 'short' ? project.short[locale] : project.summary[locale];
+---
+
+<article class="card project-card">
+  <Heading class="project-name">{project.name}</Heading>
+  <p class="project-summary">{summary}</p>
+  <ul class="tags">
+    {project.tags.map((tag) => <li>{tag}</li>)}
+  </ul>
+  <p class="project-links mono">
+    {
+      project.links.map((link) => (
+        <a href={link.url} aria-label={`${link.label[locale]} · ${project.name}`}>
+          {link.label[locale]} <span aria-hidden="true">↗</span>
+        </a>
+      ))
+    }
+  </p>
+</article>
+
+<style>
+  .project-name {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .project-summary {
+    color: var(--color-text-soft);
+    flex: 1;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+</style>

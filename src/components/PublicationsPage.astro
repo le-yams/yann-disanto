@@ -1,0 +1,107 @@
+---
+// Publications, dans la langue de l'URL : articles Developpez.com (en français) et archive du blog Blogger.
+import Base from '../layouts/Base.astro';
+import SectionHeading from './SectionHeading.astro';
+import { articles, articlesIntro, blog } from '../data/publications';
+import { toLocale, useTranslations } from '../i18n/ui';
+
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const heading = t('nav.publications');
+// La langue des articles (français) est dite une fois, dans l'introduction ; chaque lien porte hreflang="fr".
+---
+
+<Base slug="publications" title={heading} description={t('meta.publications')}>
+  <section class="page-header container">
+    <p class="eyebrow" aria-hidden="true">~/{heading.toLowerCase()}</p>
+    <h1>{heading}</h1>
+    <p class="lead">{t('publications.intro')}</p>
+  </section>
+
+  <section class="block container" aria-labelledby="articles">
+    <SectionHeading index={1} label={t('publications.articles')} id="articles" />
+    <p class="muted">{articlesIntro[locale]}</p>
+    <ol class="panel-list article-list">
+      {
+        articles.map((article) => (
+          <li>
+            <a href={article.url} hreflang="fr" lang="fr">
+              {article.title}
+            </a>
+            <span class="mono muted meta">
+              <span>Developpez.com</span>
+              <time datetime={String(article.year)}>{article.year}</time>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="block container" aria-labelledby="blog">
+    <SectionHeading index={2} label={t('publications.blog')} id="blog" />
+    <div class="card">
+      <h3 class="blog-title"><a href={blog.url} hreflang="fr">{blog.title[locale]} <span aria-hidden="true">↗</span></a></h3>
+      <p class="muted">{blog.summary[locale]}</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-block: var(--space-section) var(--space-12);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 42.5rem;
+    font-size: var(--text-lg);
+    color: var(--color-text-soft);
+  }
+
+  .block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    padding-block: var(--space-8);
+  }
+
+  .article-list > li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: var(--space-6);
+    row-gap: var(--space-1);
+    padding: var(--space-4) var(--space-6);
+  }
+
+  .article-list a {
+    color: var(--color-text);
+    text-decoration-color: var(--color-separator);
+  }
+
+  .article-list a:hover {
+    color: var(--color-accent);
+  }
+
+  .meta {
+    display: flex;
+    gap: var(--space-3);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .blog-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+</style>
