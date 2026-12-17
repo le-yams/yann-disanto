@@ -15,10 +15,11 @@ export const region: Localized = {
   fr: 'Occitanie, France',
 };
 
-// Ligne d'expertise, sous l'intitulé (décision 2).
+// Ligne d'expertise, sous l'intitulé (décision 2) : l'IA comme outil au service du savoir-faire et de l'équipe
+// (formulation validée par Yann, session 3).
 export const expertise: Localized = {
-  en: 'I design and build web applications and back-end services, with a craftsman’s care for readable code, tests and software that stays easy to change.',
-  fr: 'Je conçois et développe des applications web et des services back-end, avec un souci d’artisan pour le code lisible, les tests et un logiciel qui reste facile à faire évoluer.',
+  en: 'I build back-end services and web applications. I use AI as a tool that serves my experience and my team, with the same rigor I bring to the rest of my code.',
+  fr: 'Je conçois des services back-end et des applications web. J’utilise l’IA comme un outil au service de mon savoir-faire et de mon équipe, avec la même rigueur que pour le reste de mon code.',
 };
 
 // Résumé de l'accueil, section « now ».
