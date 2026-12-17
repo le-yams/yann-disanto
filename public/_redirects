@@ -1,0 +1,24 @@
+# Anciennes URL du site PHP (2008-2014) → pages de la refonte, en 301 (session 5).
+# Formes /{page} et /{page}-{lang} du .htaccess d'origine ; sans langue → version anglaise (décision 3).
+# /contact et /projects existent toujours (Pages ajoute la barre finale) : pas de règle.
+# Les paramètres (?page=…&lang=…) ne sont pas interprétés : l'ancien site ne produisait pas ces liens (choix de Yann).
+
+/home          /                  301
+/home-en       /                  301
+/home-fr       /fr/               301
+
+/articles      /publications/     301
+/articles-en   /publications/     301
+/articles-fr   /fr/publications/  301
+
+/contact-en    /contact/          301
+/contact-fr    /fr/contact/       301
+
+/resume        /about/            301
+/resume-en     /about/            301
+/resume-fr     /fr/about/         301
+
+/projects-en   /projects/         301
+/projects-fr   /fr/projects/      301
+
+/index.php     /                  301

@@ -14,9 +14,11 @@ interface Props {
   description?: string;
   // false pour la page 404 : ni canonique ni hreflang, et noindex.
   indexable?: boolean;
+  // Données structurées JSON-LD (schema.org), par exemple la fiche Person de l'accueil.
+  structuredData?: Record<string, unknown>;
 }
 
-const { slug, title, description, indexable = true } = Astro.props;
+const { slug, title, description, indexable = true, structuredData } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = useTranslations(locale);
 const siteTitle = t('site.title');
@@ -24,6 +26,14 @@ const pageTitle = title ? `${title} · ${siteTitle}` : `${siteTitle} · ${t('sit
 const canonical = getAbsoluteLocaleUrl(locale, slug);
 const allLocales = Object.keys(languages) as Locale[];
 const otherLocales = allLocales.filter((l) => l !== locale);
+
+// Partage (Open Graph, cartes) : une image par langue, générée en session 5 (public/og-en.png, public/og-fr.png).
+const ogLocales: Record<Locale, string> = { en: 'en_US', fr: 'fr_FR' };
+const shareImage = new URL(`/og-${locale}.png`, Astro.site).href;
+const shareImageAlt = `${siteTitle} · ${t('site.tagline')}`;
+const shareDescription = description ?? t('meta.home');
+// « < » échappé : le JSON ne peut pas fermer la balise <script> qui le contient.
+const jsonLd = structuredData ? JSON.stringify(structuredData).replaceAll('<', '\\u003c') : undefined;
 ---
 
 <!doctype html>
@@ -41,11 +51,27 @@ const otherLocales = allLocales.filter((l) => l !== locale);
             <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, slug)} />
           ))}
           <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('en', slug)} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={siteTitle} />
+          <meta property="og:title" content={pageTitle} />
+          <meta property="og:description" content={shareDescription} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:locale" content={ogLocales[locale]} />
+          {otherLocales.map((l) => (
+            <meta property="og:locale:alternate" content={ogLocales[l]} />
+          ))}
+          <meta property="og:image" content={shareImage} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={shareImageAlt} />
+          <meta name="twitter:card" content="summary_large_image" />
+          {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
         </>
       ) : (
         <meta name="robots" content="noindex" />
       )
     }
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
@@ -87,8 +113,9 @@ const otherLocales = allLocales.filter((l) => l !== locale);
         {
           otherLocales.map((l) => (
             <li>
-              <a href={getRelativeLocaleUrl(l, slug)} hreflang={l} lang={l} aria-label={languages[l]}>
-                {l}
+              {/* Nom accessible « fr · Français » : il commence par le texte visible (WCAG 2.5.3). */}
+              <a href={getRelativeLocaleUrl(l, slug)} hreflang={l} lang={l}>
+                {l}<span class="visually-hidden"> · {languages[l]}</span>
               </a>
             </li>
           ))

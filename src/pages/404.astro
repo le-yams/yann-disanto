@@ -1,16 +1,39 @@
 ---
 // Page des URL inconnues (Cloudflare Pages la sert avec un statut 404 ; sans elle, Pages répondrait l'accueil en 200).
-// Version bilingue minimale : la page soignée est prévue en session 5.
+// Bilingue, sans JavaScript : un « ls » des pages du site dans les deux langues.
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import Base from '../layouts/Base.astro';
-import { ui } from '../i18n/ui';
+import { pages, ui, type Locale } from '../i18n/ui';
+
+const columns: { locale: Locale; prompt: string }[] = [
+  { locale: 'en', prompt: '$ ls ~/' },
+  { locale: 'fr', prompt: '$ ls ~/fr/' },
+];
 ---
 
 <Base slug="" indexable={false} title={`${ui.en['notFound.title']} / ${ui.fr['notFound.title']}`}>
   <section class="not-found container">
     <p class="eyebrow" aria-hidden="true">404</p>
-    <h1>{ui.en['notFound.title']}</h1>
-    <p><a href="/">{ui.en['notFound.back']}</a></p>
-    <p lang="fr"><span class="muted">{ui.fr['notFound.title']} ·</span> <a href="/fr/">{ui.fr['notFound.back']}</a></p>
+    <h1>{ui.en['notFound.title']} <span class="muted" lang="fr">/ {ui.fr['notFound.title']}</span></h1>
+    <p class="lead">{ui.en['notFound.text']}</p>
+    <p class="lead" lang="fr">{ui.fr['notFound.text']}</p>
+
+    <div class="listing">
+      {
+        columns.map(({ locale, prompt }) => (
+          <nav class="card" lang={locale} aria-label={ui[locale]['nav.label']}>
+            <p class="prompt mono" aria-hidden="true">{prompt}</p>
+            <ul class="mono">
+              {pages.map((page) => (
+                <li>
+                  <a href={getRelativeLocaleUrl(locale, page)}>{ui[locale][`nav.${page}`].toLowerCase()}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))
+      }
+    </div>
   </section>
 </Base>
 
@@ -18,13 +41,57 @@ import { ui } from '../i18n/ui';
   .not-found {
     display: flex;
     flex-direction: column;
-    gap: var(--space-4);
+    gap: var(--space-5);
     padding-block: var(--space-section);
+  }
+
+  .eyebrow {
+    font-size: var(--text-2xl);
+    font-weight: 500;
   }
 
   h1 {
     font-size: var(--text-2xl);
     font-weight: 600;
     letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 42.5rem;
+    color: var(--color-text-soft);
+  }
+
+  .listing {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-5);
+    margin-top: var(--space-4);
+  }
+
+  .prompt {
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+  }
+
+  .listing ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+  }
+
+  .listing a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target-min);
+  }
+
+  /* Flèche décorative, texte de remplacement vide pour les lecteurs d'écran. */
+  .listing a::before {
+    content: '→ ';
+    content: '→ ' / '';
+    white-space: pre;
   }
 </style>

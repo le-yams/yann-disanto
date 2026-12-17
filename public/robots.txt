@@ -1,0 +1,5 @@
+# Tout est public. Les adresses *.pages.dev portent en plus « X-Robots-Tag: noindex » (public/_headers).
+User-agent: *
+Allow: /
+
+Sitemap: https://yann-disanto.com/sitemap-index.xml

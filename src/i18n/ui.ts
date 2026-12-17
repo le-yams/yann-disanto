@@ -58,7 +58,7 @@ const en = {
   'meta.contact': "How to reach Yann D'Isanto: LinkedIn and GitHub.",
   'placeholder': 'Content coming soon.',
   'notFound.title': 'Page not found',
-  'notFound.back': 'Back to the home page',
+  'notFound.text': 'This page does not exist, or it moved when the site was redesigned. Here is everything the site contains.',
 } as const;
 
 export type UiKey = keyof typeof en;
@@ -106,7 +106,7 @@ const fr: Record<UiKey, string> = {
   'meta.contact': "Contacter Yann D'Isanto : LinkedIn et GitHub.",
   'placeholder': 'Contenu à venir.',
   'notFound.title': 'Page introuvable',
-  'notFound.back': "Retour à l'accueil",
+  'notFound.text': "Cette page n’existe pas, ou elle a changé d’adresse lors de la refonte du site. Voici tout ce que contient le site.",
 };
 
 export const ui: Record<Locale, Record<UiKey, string>> = { en, fr };
