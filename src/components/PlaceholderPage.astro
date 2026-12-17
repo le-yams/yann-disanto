@@ -1,0 +1,18 @@
+---
+// Page vide d'une section du site, dans la langue de l'URL. Remplacée par le vrai contenu en sessions 3 et 4.
+import Base from '../layouts/Base.astro';
+import { toLocale, useTranslations, type PageSlug } from '../i18n/ui';
+
+interface Props {
+  slug: Exclude<PageSlug, ''>;
+}
+
+const { slug } = Astro.props;
+const t = useTranslations(toLocale(Astro.currentLocale));
+const heading = t(`nav.${slug}`);
+---
+
+<Base slug={slug} title={heading}>
+  <h1>{heading}</h1>
+  <p>{t('placeholder')}</p>
+</Base>

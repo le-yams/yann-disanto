@@ -1,0 +1,7 @@
+# Pas d'indexation des adresses *.pages.dev (production et prévisualisations du projet) : seul le domaine doit
+# être indexé, une fois rattaché (session I3). Les motifs :project et :version suivent le nom réel du projet.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

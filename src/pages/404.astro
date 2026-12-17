@@ -1,0 +1,12 @@
+---
+// Page des URL inconnues (Cloudflare Pages la sert avec un statut 404 ; sans elle, Pages répondrait l'accueil en 200).
+// Version minimale et bilingue : la page soignée est prévue en session 5.
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+---
+
+<Base slug="" indexable={false} title={`${ui.en['notFound.title']} / ${ui.fr['notFound.title']}`}>
+  <h1>{ui.en['notFound.title']}</h1>
+  <p><a href="/">{ui.en['notFound.back']}</a></p>
+  <p lang="fr">{ui.fr['notFound.title']} · <a href="/fr/">{ui.fr['notFound.back']}</a></p>
+</Base>

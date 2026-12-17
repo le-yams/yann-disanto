@@ -1,0 +1,64 @@
+# yann-disanto.com
+
+Site personnel de Yann D'Isanto : une carte de visite (présentation, parcours, publications, projets, contact),
+sans blog. Site statique Astro, bilingue, déployé sur Cloudflare Pages. Dépôt public : rien de sensible ici
+(ni secret, ni identifiant, ni adresse IP privée, ni détail d'exploitation).
+
+## Stack et commandes
+
+- Astro 7 (sortie statique), TypeScript strict, CSS natif. Node ≥ 22.23.4 (`.nvmrc` : 24).
+- `npm run dev` : serveur de développement (http://localhost:4321).
+- `npm run build` : `astro check` (types, 0 erreur attendue) puis build dans `dist/`.
+- `npm run preview` : sert `dist/` en local.
+
+## Structure
+
+| Chemin | Rôle |
+|---|---|
+| `src/i18n/ui.ts` | Langues, liste et ordre des pages du menu, textes d'interface (`en`, `fr` typé sur les clés de `en`) |
+| `src/layouts/Base.astro` | `<head>` (canonique, `hreflang`), en-tête, navigation, choix de la langue, pied de page |
+| `src/components/` | Contenu des pages, partagé entre les deux langues (la langue vient de `Astro.currentLocale`) |
+| `src/pages/` et `src/pages/fr/` | Routes minces : une ligne qui appelle le composant de la page |
+| `src/styles/global.css` | Styles globaux |
+| `public/_headers` | En-têtes Cloudflare Pages : `X-Robots-Tag: noindex` sur les adresses `*.pages.dev` |
+| `legacy-static/` | Copie statique **figée** de l'ancien site PHP, qui sert encore `yann-disanto.com` depuis un autre projet Pages. Ne pas la modifier ; elle disparaîtra quand la refonte la remplacera |
+
+L'ancien site PHP (2008-2014) n'est plus dans `main` : il est conservé sous le tag `legacy-php`.
+
+## Langues (i18n)
+
+- Anglais par défaut, sans préfixe (`/`, `/about/`) ; français sous `/fr/` (`/fr/`, `/fr/about/`).
+- Même slug dans les deux langues : changer de langue revient à changer le préfixe.
+- Pas de redirection automatique selon la langue du navigateur : un lien vers l'autre langue et des `hreflang`.
+- Ajouter une page : son slug dans `pages` (`src/i18n/ui.ts`), sa clé `nav.<slug>` dans `en` et `fr`, un composant,
+  et deux routes (`src/pages/<slug>.astro`, `src/pages/fr/<slug>.astro`).
+- Tout texte visible existe dans les deux langues : `astro check` refuse une clé absente de `fr`.
+
+### Anciennes URL à rediriger (avant le passage du domaine sur ce site)
+
+L'ancien site avait `/{page}` et `/{page}-{lang}` (`page` ∈ `home`, `articles`, `contact`, et `resume`, `projects`
+désactivées ; `lang` ∈ `en`, `fr`), ainsi que `/index.php` et `/?page=…&lang=…`. Elles doivent rediriger en 301 vers la
+page équivalente dans la bonne langue (`/home-fr` → `/fr/`, `/articles-en` → `/publications/`…) : `public/_redirects` pour
+les chemins ; les paramètres d'URL (`?page=`, `?lang=`) demandent une Pages Function limitée à `/` et `/index.php`, ou une
+règle de redirection Cloudflare.
+
+## Déploiement
+
+- GitHub Actions (`.github/workflows/deploy.yml`) : build, puis `wrangler pages deploy` du seul dossier `dist/`.
+  - push sur `main` → production du projet Pages **`yann-disanto-site`** (adresse `*.pages.dev`) ;
+  - pull request → prévisualisation `pr-<numéro>.<projet>.pages.dev`.
+- Jeton Cloudflare (`CLOUDFLARE_API_TOKEN`) : **uniquement en secret des environnements GitHub** `production` et
+  `preview`, jamais en secret de dépôt ; `CLOUDFLARE_ACCOUNT_ID` et `PAGES_URL` en variables d'environnement.
+  Ne jamais demander, afficher ni copier un jeton.
+- Compte Cloudflare **personnel** uniquement.
+- **Ne jamais déployer dans le projet Pages `yann-disanto`** : il sert le domaine en production (copie figée). Le
+  rattachement de `yann-disanto.com` à ce site est une étape à part, décidée par Yann ; ne pas toucher au DNS.
+- Créer un projet Pages en ligne de commande depuis un terminal d'agent IA fait basculer wrangler vers Workers :
+  la commande `pages project create … --force` est à lancer par Yann dans une fenêtre PowerShell ordinaire.
+
+## Conventions
+
+- Commits : Conventional Commits, en anglais ; auteur noreply GitHub (`git config` locale), commits signés.
+- Fins de ligne LF (`.gitattributes`).
+- Pas d'adresse e-mail affichée sur le site (le domaine n'en reçoit pas) : contact par LinkedIn et GitHub.
+- Données personnelles affichées : liens LinkedIn et GitHub, région (pas de ville) ; ni photo, ni CV PDF.

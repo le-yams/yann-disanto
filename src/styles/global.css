@@ -1,0 +1,45 @@
+/* Socle minimal et lisible, en attendant l'identité visuelle de la session 2. */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 48rem;
+  padding: 1rem;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.site-header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-name {
+  font-weight: bold;
+}
+
+.lang-switch {
+  margin-inline-start: auto;
+}
+
+[aria-current='page'] {
+  font-weight: bold;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  font-size: 0.875rem;
+}

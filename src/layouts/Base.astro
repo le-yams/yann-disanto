@@ -1,0 +1,85 @@
+---
+// Layout commun : <head> (canonique, hreflang), en-tête avec navigation et choix de la langue, pied de page.
+// Style volontairement minimal : l'identité visuelle arrive en session 2.
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import { languages, pages, toLocale, useTranslations, type Locale, type PageSlug } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+  slug: PageSlug;
+  title?: string;
+  description?: string;
+  // false pour la page 404 : ni canonique ni hreflang, et noindex.
+  indexable?: boolean;
+}
+
+const { slug, title, description, indexable = true } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const siteTitle = t('site.title');
+const pageTitle = title ? `${title} · ${siteTitle}` : `${siteTitle} · ${t('site.tagline')}`;
+const canonical = getAbsoluteLocaleUrl(locale, slug);
+const otherLocales = (Object.keys(languages) as Locale[]).filter((l) => l !== locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    {
+      indexable ? (
+        <>
+          <link rel="canonical" href={canonical} />
+          {(Object.keys(languages) as Locale[]).map((l) => (
+            <link rel="alternate" hreflang={l} href={getAbsoluteLocaleUrl(l, slug)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={getAbsoluteLocaleUrl('en', slug)} />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-name" href={getRelativeLocaleUrl(locale, '')}>{siteTitle}</a>
+      <nav aria-label={t('nav.label')}>
+        <ul>
+          {
+            pages.map((page) => (
+              <li>
+                <a
+                  href={getRelativeLocaleUrl(locale, page)}
+                  aria-current={page === slug ? 'page' : undefined}
+                >
+                  {t(`nav.${page}`)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <ul class="lang-switch" aria-label={t('lang.label')}>
+        {
+          otherLocales.map((l) => (
+            <li>
+              <a href={getRelativeLocaleUrl(l, slug)} hreflang={l} lang={l}>
+                {languages[l]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>© {new Date().getFullYear()} {siteTitle}</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+---
+// Accueil, dans la langue de l'URL. Accroche et appel à l'action en session 3.
+import Base from '../layouts/Base.astro';
+import { toLocale, useTranslations } from '../i18n/ui';
+
+const t = useTranslations(toLocale(Astro.currentLocale));
+---
+
+<Base slug="">
+  <h1>{t('site.title')}</h1>
+  <p>{t('site.tagline')}</p>
+  <p>{t('placeholder')}</p>
+</Base>
